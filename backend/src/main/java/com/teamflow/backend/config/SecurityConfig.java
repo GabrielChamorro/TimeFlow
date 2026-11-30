@@ -70,6 +70,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/jornadas", "/api/jornadas/**").authenticated()
                 .requestMatchers("/api/tareas", "/api/tareas/**").authenticated()
                 .requestMatchers("/api/mensajes", "/api/mensajes/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/favicon.ico", "/favicon.svg", "/icons.svg", "/pdfjs-dist-LICENSE.txt", "/vite.svg").permitAll()
                 .anyRequest().authenticated()
             )
             .exceptionHandling(exceptions -> exceptions

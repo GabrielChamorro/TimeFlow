@@ -1,7 +1,7 @@
 import { getToken, getSessionEpoch, restoreSession, invalidateSession } from "./session.js";
 export { getToken } from "./session.js";
 
-export const API_URL = import.meta.env?.VITE_API_URL || "http://localhost:18431";
+export const API_URL = import.meta.env?.VITE_API_URL || (import.meta.env?.PROD && typeof window !== "undefined" ? window.location.origin : "http://localhost:18431");
 
 export const ENDPOINTS = {
   LOGOUT: `${API_URL}/api/auth/logout`,

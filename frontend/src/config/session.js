@@ -1,7 +1,7 @@
 let token = null;
 let refreshFlight = null;
 let epoch = 0;
-const API = import.meta.env?.VITE_API_URL || "http://localhost:18431";
+const API = import.meta.env?.VITE_API_URL || (import.meta.env?.PROD && typeof window !== "undefined" ? window.location.origin : "http://localhost:18431");
 export const getToken = () => token;
 export const getSessionEpoch = () => epoch;
 export function setToken(value) {

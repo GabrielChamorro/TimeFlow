@@ -52,6 +52,8 @@ El manual y los documentos anteriores pueden mencionar 5173 y 8080. Para la conf
 
 ## Documentación
 
+Para publicar la aplicación completa en Railway, consultar la [guía de despliegue](Documentacion/Actual/RAILWAY_V0.5.23.md).
+
 * [Manual de usuario con instalación y uso](Documentacion/Sprint7/Manual_de_usuario_TimeFlow.docx)
 * [Plan del Sprint 7](Documentacion/Sprint7/TimeFlow_Sprint_Backlog_7.docx)
 * [Comprobaciones de esta actualización del repositorio](Documentacion/Sprint7/Revision_repositorio.md)
