@@ -23,13 +23,19 @@ public class EvidenciaTareaController {
     private final EvidenciaTareaRepository evidencias;
     private final TareaRepository tareas;
     private final UsuarioRepository usuarios;
-    public EvidenciaTareaController(EvidenciaTareaRepository evidencias, TareaRepository tareas, UsuarioRepository usuarios) {
+    private final com.teamflow.backend.services.EvidenceSharingService sharing;
+    public EvidenciaTareaController(EvidenciaTareaRepository evidencias, TareaRepository tareas, UsuarioRepository usuarios, com.teamflow.backend.services.EvidenceSharingService sharing) {
         this.evidencias=evidencias;
         this.tareas=tareas;
         this.usuarios=usuarios;
+        this.sharing=sharing;
     }
     private Usuario usuario(Authentication auth) {
         return auth == null ? null : usuarios.findByEmail(auth.getName()).orElse(null);
+    }
+    private boolean puedeConsultar(Usuario u, Tarea t) {
+        return u != null && t != null && (TaskAccessRules.puedeLeer(u,t,usuarios)
+            || ("trabajador".equalsIgnoreCase(u.getRol()) && sharing.enabled()));
     }
     // Solo las tareas activas En Progreso permiten modificar evidencias.
     // Una tarea con un estado inesperado debe quedar bloqueada por defecto.
@@ -43,8 +49,18 @@ public class EvidenciaTareaController {
         if (usuario(auth)==null) return ResponseEntity.status(401).build();
         Tarea tarea = tareas.findById(tareaId).filter(Tarea::isActivo).orElse(null);
         if (tarea == null) return ResponseEntity.notFound().build();
-        if (!TaskAccessRules.puedeLeer(usuario(auth), tarea, usuarios)) return ResponseEntity.status(403).build();
-        return ResponseEntity.ok(evidencias.resumirPorTarea(tareaId));
+        if (!puedeConsultar(usuario(auth), tarea)) return ResponseEntity.status(403).build();
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").body(evidencias.resumirPorTarea(tareaId));
+    }
+    @GetMapping("/imagen-anterior")
+    public ResponseEntity<?> imagenAnterior(@PathVariable Long tareaId, Authentication auth) {
+        Usuario u = usuario(auth);
+        if (u == null) return ResponseEntity.status(401).build();
+        Tarea tarea = tareas.findById(tareaId).filter(Tarea::isActivo).orElse(null);
+        if (tarea == null) return ResponseEntity.notFound().build();
+        if (!puedeConsultar(u,tarea)) return ResponseEntity.status(403).build();
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store")
+            .body(Collections.singletonMap("evidencia", tarea.getEvidencia()));
     }
     @PostMapping(consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
     @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
@@ -86,7 +102,7 @@ public class EvidenciaTareaController {
         if (usuario(auth)==null) return ResponseEntity.status(401).build();
         Tarea tarea = tareas.findById(tareaId).filter(Tarea::isActivo).orElse(null);
         if (tarea == null) return ResponseEntity.notFound().build();
-        if (!TaskAccessRules.puedeLeer(usuario(auth), tarea, usuarios)) return ResponseEntity.status(403).build();
+        if (!puedeConsultar(usuario(auth), tarea)) return ResponseEntity.status(403).build();
         // No cargar un LONGBLOB de hasta 60 MiB para una solicitud sin permiso.
         EvidenciaTarea e=evidencias.findById(id).orElse(null);
         if (e==null || !e.isActivo() || !tareaId.equals(e.getTareaId())) return ResponseEntity.notFound().build();

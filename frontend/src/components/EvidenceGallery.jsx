@@ -13,6 +13,7 @@ const icon=mime => mime?.startsWith("image/") ? "🖼️" : mime?.startsWith("vi
 
 export default function EvidenceGallery({ taskId, legacyEvidence, canEdit=false, taskVersion }) {
   const [items,setItems]=useState([]);
+  const [previousEvidence,setPreviousEvidence]=useState(legacyEvidence || null);
   const [files,setFiles]=useState([]);
   const [active,setActive]=useState(null);
   const [url,setUrl]=useState(null);
@@ -30,10 +31,15 @@ export default function EvidenceGallery({ taskId, legacyEvidence, canEdit=false,
   };
   useEffect(()=>{
     let cancelled=false;
+    setItems([]);setError("");setPreviousEvidence(legacyEvidence || null);
     apiFetch(base).then(async res=>{
       if(!res.ok) throw new Error("No se pudieron cargar los archivos.");
       const data=await res.json();if(!Array.isArray(data))throw new Error("Lista de archivos inválida");if(!cancelled)setItems(data);
     }).catch(err=>{if(!cancelled)setError(err.message);});
+    apiFetch(`${base}/imagen-anterior`).then(async res=>{
+      if(!res.ok) throw new Error();
+      const data=await res.json();if(!cancelled)setPreviousEvidence(data.evidencia || null);
+    }).catch(()=>{if(!cancelled)setPreviousEvidence(null);});
     setActive(null);setUrl(null);setLightbox(false);
     return ()=>{cancelled=true;};
   },[base]);
@@ -52,8 +58,8 @@ export default function EvidenceGallery({ taskId, legacyEvidence, canEdit=false,
   },[base,active]);
   useEffect(()=>{const handler=e=>{if(e.key==="Escape")setLightbox(false);};document.addEventListener("keydown",handler);return()=>document.removeEventListener("keydown",handler);},[]);
   const all=useMemo(()=>[
-    ...(legacyEvidence ? [{id:"legacy",nombreOriginal:"Imagen anterior",tipoMime:"image/legacy",legacy:true,src:legacyEvidence}] : []),...items
-  ],[legacyEvidence,items]);
+    ...(previousEvidence ? [{id:"legacy",nombreOriginal:"Imagen anterior",tipoMime:"image/legacy",legacy:true,src:previousEvidence}] : []),...items
+  ],[previousEvidence,items]);
   const chosen=active && all.find(i=>i.id===active.id);
   const source=chosen?.legacy ? chosen.src : url;
   const upload=async()=>{

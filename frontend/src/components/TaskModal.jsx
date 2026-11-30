@@ -2,6 +2,7 @@ import ConfirmAction from "./ConfirmAction.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import { ENDPOINTS, apiFetch } from "../config/api_interaccion_backend.js";
 import EvidenceGallery from "./EvidenceGallery.jsx";
+import useEvidenceSharing from "../hooks/useEvidenceSharing.js";
 import TaskRecords from "./TaskRecords.jsx";
 import { getDependencyIds, wouldCreateCycle } from "../utils/mapLayout.js";
 import DependencyPicker from "./DependencyPicker.jsx";
@@ -50,6 +51,7 @@ export default function TaskModal({
     ? Number(currentUser.id) === Number(task.asignadoUsuarioId)
     : currentUser.nombre === task.asignadoA;
   const isAdmin = currentUser.rol === "admin";
+  const evidencePolicy = useEvidenceSharing(currentUser.id);
   const liveTask = allTasks.find(item => String(item.id) === String(task.id));
   // Bloquear también si otra sesión acaba de aprobar. Conservar la versión base/borrador para los 409.
   const visibleState = liveTask?.estado || task.estado;
@@ -262,7 +264,9 @@ export default function TaskModal({
           {isAdmin && isUnderReview && <label className="block text-xs font-semibold">Motivo de rechazo (obligatorio para devolver)
             <textarea rows={3} maxLength={3000} value={motivoRechazo} disabled={saveState === "saving"} onChange={e => setMotivoRechazo(e.target.value)} className="mt-1 w-full rounded-lg border p-2"/>
           </label>}
-          {(isOwner || isAdmin) && <EvidenceGallery taskId={task.id} taskVersion={task.version} legacyEvidence={task.evidencia} canEdit={canEdit}/>}
+          {(isOwner || isAdmin || evidencePolicy.allowed)
+            ? <EvidenceGallery taskId={task.id} taskVersion={task.version} legacyEvidence={task.evidencia} canEdit={canEdit}/>
+            : <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600" role="status">{evidencePolicy.ready ? "El administrador ha desactivado la consulta de evidencias de otros trabajadores." : "La consulta de evidencias de otros trabajadores no está disponible en este momento."}</p>}
 
           <div className="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-100">
             <div className="flex gap-2">

@@ -49,15 +49,15 @@ class DeactivationV0523Tests {
     }
     EvidenciaTarea archivo() {var e=new EvidenciaTarea();e.setTareaId(2L);when(archivos.findById(8L)).thenReturn(Optional.of(e));return e;}
     @Test void archivoObsoletoNoSeDesactivaYBloqueaLaTareaPadre() {
-        var e=archivo();assertEquals(409,new EvidenciaTareaController(archivos,tareas,usuarios).eliminar(2L,8L,auth,3L).getStatusCode().value());
+        var e=archivo();assertEquals(409,new EvidenciaTareaController(archivos,tareas,usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class)).eliminar(2L,8L,auth,3L).getStatusCode().value());
         assertTrue(e.isActivo());verify(tareas).findByIdForUpdate(2L);verify(archivos,never()).save(any());
     }
     @Test void archivoConfirmadoSoloRecibeBajaLogica() {
-        var e=archivo();assertEquals(204,new EvidenciaTareaController(archivos,tareas,usuarios).eliminar(2L,8L,auth,4L).getStatusCode().value());
+        var e=archivo();assertEquals(204,new EvidenciaTareaController(archivos,tareas,usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class)).eliminar(2L,8L,auth,4L).getStatusCode().value());
         assertFalse(e.isActivo());verify(archivos).save(e);verify(archivos,never()).delete(any());verify(tareas,never()).save(any());
     }
     @Test void revisionSigueBloqueandoBajaDeArchivo() {
-        var e=archivo();tarea.setEstado("En Revisión");assertEquals(403,new EvidenciaTareaController(archivos,tareas,usuarios).eliminar(2L,8L,auth,4L).getStatusCode().value());
+        var e=archivo();tarea.setEstado("En Revisión");assertEquals(403,new EvidenciaTareaController(archivos,tareas,usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class)).eliminar(2L,8L,auth,4L).getStatusCode().value());
         assertTrue(e.isActivo());verify(archivos,never()).save(any());
     }
     @Test void versionMalformadaDevuelve400SinEscribir() throws Exception {

@@ -73,7 +73,7 @@ class EstabilizacionV0518Tests {
         EvidenciaTareaRepository archivos = mock(EvidenciaTareaRepository.class);
         EvidenciaTarea e = new EvidenciaTarea(); e.setTareaId(2L);
         when(archivos.findById(3L)).thenReturn(Optional.of(e));
-        var c = new EvidenciaTareaController(archivos, tareas, usuarios);
+        var c = new EvidenciaTareaController(archivos, tareas, usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class));
         assertEquals(403, c.descargar(2L, 3L, auth).getStatusCode().value());
         verify(archivos, never()).findById(anyLong());
     }

@@ -52,6 +52,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/auth/login", "/api/auth/refresh", "/api/auth/logout").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/configuracion/evidencias").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/api/configuracion/evidencias").hasRole("ADMIN")
 
                 // Las listas completas (incluidos registros inactivos) son solo para administradores.
                 .requestMatchers(HttpMethod.GET, "/api/usuarios/administracion", "/api/tipos-tarea/administracion").hasRole("ADMIN")

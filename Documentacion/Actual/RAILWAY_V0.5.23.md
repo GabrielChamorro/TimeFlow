@@ -25,7 +25,7 @@ El perfil railway escucha en todas las interfaces y utiliza PORT, proporcionado 
 
 ## Primera base vacía
 
-El perfil crea las diez tablas de V0.5.23 antes de iniciar la aplicación. El script utiliza CREATE TABLE IF NOT EXISTS y no incluye usuarios, contraseñas ni operaciones que borren datos. La primera cuenta se crea con las variables del administrador solo si no existen usuarios.
+El perfil crea las diez tablas de V0.5.23 antes de iniciar la aplicación. Al arrancar, también se prepara la tabla configuracion_equipo para conservar la preferencia de evidencias. La opción comienza desactivada y los siguientes despliegues conservan el valor guardado. El script utiliza CREATE TABLE IF NOT EXISTS y no incluye usuarios, contraseñas ni operaciones que borren datos. La primera cuenta se crea con las variables del administrador solo si no existen usuarios.
 
 Este esquema está pensado para una base nueva. No sustituye las migraciones de una base antigua con tablas parciales. Los datos del computador no se transfieren automáticamente a Railway.
 

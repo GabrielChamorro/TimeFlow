@@ -71,7 +71,7 @@ class AuditoriaSeguridadV056Tests {
         when(tareas.findById(10L)).thenReturn(Optional.of(tarea));
         EvidenciaTarea evidencia=new EvidenciaTarea();evidencia.setTareaId(10L);
         when(evidencias.findById(9L)).thenReturn(Optional.of(evidencia));
-        var ctrl=new EvidenciaTareaController(evidencias,tareas,usuarios);
+        var ctrl=new EvidenciaTareaController(evidencias,tareas,usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class));
         assertEquals(HttpStatus.FORBIDDEN,ctrl.lista(10L,auth).getStatusCode());
         assertEquals(HttpStatus.FORBIDDEN,ctrl.descargar(10L,9L,auth).getStatusCode());
         verify(evidencias,never()).resumirPorTarea(anyLong());

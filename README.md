@@ -38,7 +38,13 @@ Frontend: `http://localhost:15431/`. Backend: `http://localhost:18431`. MySQL co
 
 El iniciador del backend adapta el origen anterior `http://localhost:5173` solo en su sesión si encuentra ese valor exacto en una configuración privada existente. Otros orígenes personalizados deben revisarse expresamente. No reemplaza las contraseñas guardadas.
 
-El manual y los documentos anteriores pueden mencionar 5173 y 8080. Para la configuración actual, utiliza las direcciones de este README y la [guía de puertos locales](Documentacion/Actual/PUERTOS_LOCALES_V0.5.23.md).
+El manual actualizado utiliza los puertos actuales. Los documentos anteriores pueden mencionar 5173 y 8080. Para la configuración actual, utiliza las direcciones de este README y la [guía de puertos locales](Documentacion/Actual/PUERTOS_LOCALES_V0.5.23.md).
+
+## Visibilidad de evidencias del equipo
+
+En Monitoreo Espacial y Nodos, el administrador dispone de **Compartir evidencias entre trabajadores**, sobre el panel de presencia. Está desactivado inicialmente. Al activarlo, los trabajadores pueden consultar y descargar los archivos de tareas ajenas, incluidas las imágenes heredadas. La opción no concede permisos para modificar esas tareas, sus notas ni sus archivos.
+
+El valor se guarda en MySQL y se conserva al reiniciar. La tabla `configuracion_equipo` se prepara automáticamente al iniciar el backend. El servidor comprueba la preferencia en cada consulta y descarga. Las páginas abiertas actualizan el estado cada cinco segundos. La desactivación no elimina copias que alguien ya haya descargado.
 
 ## Funciones principales
 

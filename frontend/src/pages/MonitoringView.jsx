@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getDependencyIds } from "../utils/mapLayout.js";
 import PresenceDot from "../components/PresenceDot.jsx";
+import EvidenceSharingControl from "../components/EvidenceSharingControl.jsx";
 import { presenceValue } from "../utils/presence.js";
 import {
   NODE_WIDTH, buildDependencyCurve, createAutoLayout, createDefaultPositions, createDependencyEdges, dependencyChainIds, fitNodes, isEdgeVisible, isNodeVisible,
@@ -476,6 +477,7 @@ export default function MonitoringView({
           : "space-y-4"
       }
     >
+      {currentUser?.rol === "admin" && <EvidenceSharingControl currentUser={currentUser}/>}
       <details open className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs" aria-label="Presencia del equipo">
         <summary className="cursor-pointer font-semibold text-slate-700">Presencia laboral del equipo · actualización periódica (5 s)</summary>
         {!presence?.available ? <p role="status" className="mt-2 text-slate-500">Presencia sin datos actualizados. Se reintentará automáticamente.</p>

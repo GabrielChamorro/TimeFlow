@@ -31,7 +31,7 @@ class EvidenciaDesactivacionTests {
         EvidenciaTarea archivo = new EvidenciaTarea();
         archivo.setTareaId(2L);
         when(evidencias.findById(8L)).thenReturn(Optional.of(archivo));
-        var controller = new EvidenciaTareaController(evidencias,tareas,usuarios);
+        var controller = new EvidenciaTareaController(evidencias,tareas,usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class));
         var respuesta = controller.eliminar(2L,8L,auth,null);
         assertEquals(HttpStatus.NO_CONTENT,respuesta.getStatusCode());
         assertFalse(archivo.isActivo());
@@ -50,7 +50,7 @@ class EvidenciaDesactivacionTests {
         EvidenciaTarea archivo = new EvidenciaTarea();
         archivo.setTareaId(2L); archivo.setActivo(false);
         when(evidencias.findById(8L)).thenReturn(Optional.of(archivo));
-        var controller = new EvidenciaTareaController(evidencias,tareas,usuarios);
+        var controller = new EvidenciaTareaController(evidencias,tareas,usuarios,mock(com.teamflow.backend.services.EvidenceSharingService.class));
         assertEquals(HttpStatus.NOT_FOUND,controller.descargar(2L,8L,auth).getStatusCode());
     }
 }
