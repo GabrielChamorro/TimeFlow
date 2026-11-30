@@ -27,7 +27,7 @@ public class SecurityConfig {
 
     public SecurityConfig(
             JwtAuthenticationFilter jwtAuthenticationFilter,
-            @Value("${app.cors.allowed-origins:http://localhost:5173}") String allowedOrigins, @Value("${app.auth.local-http:false}") boolean localHttp) {
+            @Value("${app.cors.allowed-origins:http://localhost:15431}") String allowedOrigins, @Value("${app.auth.local-http:false}") boolean localHttp) {
         this.localHttp=localHttp;
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.allowedOrigins = Arrays.stream(allowedOrigins.split(","))

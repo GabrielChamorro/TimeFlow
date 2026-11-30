@@ -29,29 +29,29 @@ class RenovacionV0519Tests {
         assertEquals(409,c.refresh("fixture",response).getStatusCode().value());assertNull(response.getHeader("Set-Cookie"));
     }
     @Test void csrfRechazaOrigenAusenteAjenoYCabeceraAusente() throws Exception {
-        var guard=new CookieRequestGuard(List.of("http://localhost:5173"),true);
+        var guard=new CookieRequestGuard(List.of("http://localhost:15431"),true);
         for (int n=0;n<3;n++) {
             var req=new MockHttpServletRequest("POST","/api/auth/refresh");
             req.setRemoteAddr("127.0.0.1");
-            if(n!=0)req.addHeader("Origin",n==1?"http://evil.test":"http://localhost:5173");
+            if(n!=0)req.addHeader("Origin",n==1?"http://evil.test":"http://localhost:15431");
             if(n!=2)req.addHeader("X-TimeFlow-CSRF","1");
             var res=new MockHttpServletResponse();var chain=new MockFilterChain();
             guard.doFilter(req,res,chain);assertEquals(403,res.getStatus());assertNull(chain.getRequest());
         }
     }
     @Test void csrfPermiteSoloOrigenExactoConCabecera() throws Exception {
-        var guard=new CookieRequestGuard(List.of("http://localhost:5173"),true);
+        var guard=new CookieRequestGuard(List.of("http://localhost:15431"),true);
         var req=new MockHttpServletRequest("POST","/api/auth/refresh");req.setRemoteAddr("127.0.0.1");
-        req.addHeader("Origin","http://localhost:5173");req.addHeader("X-TimeFlow-CSRF","1");
+        req.addHeader("Origin","http://localhost:15431");req.addHeader("X-TimeFlow-CSRF","1");
         var chain=new MockFilterChain();guard.doFilter(req,new MockHttpServletResponse(),chain);assertNotNull(chain.getRequest());
     }
     @Test void produccionNoPermiteHttpNiComodines() {
-        assertThrows(IllegalArgumentException.class,()->new CookieRequestGuard(List.of("http://localhost:5173"),false));
+        assertThrows(IllegalArgumentException.class,()->new CookieRequestGuard(List.of("http://localhost:15431"),false));
         assertThrows(IllegalArgumentException.class,()->new CookieRequestGuard(List.of("https://*.example.test"),false));
         assertThrows(IllegalArgumentException.class,()->new CookieRequestGuard(List.of("http://example.test"),true));
     }
     @Test void cookieGuardNoAutenticaOperacionesBearer() throws Exception {
-        var guard=new CookieRequestGuard(List.of("http://localhost:5173"),true);
+        var guard=new CookieRequestGuard(List.of("http://localhost:15431"),true);
         var chain=new MockFilterChain();guard.doFilter(new MockHttpServletRequest("PUT","/api/tareas/1"),new MockHttpServletResponse(),chain);
         assertNotNull(chain.getRequest());
     }

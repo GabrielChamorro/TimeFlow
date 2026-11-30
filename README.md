@@ -4,7 +4,7 @@ Plataforma web para registrar jornadas, organizar tareas y revisar el trabajo de
 
 ## Versión del repositorio
 
-El código corresponde a **V0.5.23-SNAPSHOT**, tomado del paquete `TimeFlow_V0.5.23_Backend_Frontend_Ordenados.zip`. Backend y frontend deben utilizarse juntos. El Sprint 7 se dedica a documentación y preparación de la entrega.
+El código corresponde a **V0.5.23-SNAPSHOT**, tomado del paquete `TimeFlow_V0.5.23_Puertos_Personalizados.zip`. Backend y frontend deben utilizarse juntos. El Sprint 7 se dedica a documentación y preparación de la entrega.
 
 Se incluyen las fuentes, los instaladores, los archivos SQL, las pruebas y la documentación. Las compilaciones, las dependencias descargadas y las configuraciones privadas se generan en cada equipo y no se incluyen en Git.
 
@@ -24,13 +24,21 @@ Si ya hay una base de datos, detén el backend anterior antes de instalar. El in
 ## Iniciar la aplicación
 
 1. Comprueba que el servicio MySQL esté disponible.
-2. Ejecuta `backend/iniciar_servidor.bat` y espera a que el backend termine de iniciar en el puerto 8080.
+2. Ejecuta `backend/iniciar_servidor.bat` y espera a que el backend termine de iniciar en el puerto 18431.
 3. Ejecuta `frontend/iniciar_servidor.bat` y deja ambas ventanas abiertas.
-4. Abre [TimeFlow local](http://localhost:5173/) e ingresa con la cuenta configurada o con una cuenta existente.
+4. Abre [TimeFlow local](http://localhost:15431/) e ingresa con la cuenta configurada o con una cuenta existente.
 
 La configuración incluida funciona en el propio computador. Utiliza `localhost` tanto para la página como para la API. Acceder desde otro equipo requiere preparar el despliegue y su configuración.
 
 Para detener la aplicación, guarda el trabajo y cierra la sesión. Presiona Ctrl y C en la ventana del frontend y después en la del backend. Al volver a utilizarla, inicia los dos servidores en el mismo orden. No es necesario repetir la instalación si las dependencias están completas.
+
+## Puertos de esta entrega
+
+Frontend: `http://localhost:15431/`. Backend: `http://localhost:18431`. MySQL conserva el puerto 3306. No se requieren migraciones de base de datos por este cambio.
+
+El iniciador del backend adapta el origen anterior `http://localhost:5173` solo en su sesión si encuentra ese valor exacto en una configuración privada existente. Otros orígenes personalizados deben revisarse expresamente. No reemplaza las contraseñas guardadas.
+
+El manual y los documentos anteriores pueden mencionar 5173 y 8080. Para la configuración actual, utiliza las direcciones de este README y la [guía de puertos locales](Documentacion/Actual/PUERTOS_LOCALES_V0.5.23.md).
 
 ## Funciones principales
 

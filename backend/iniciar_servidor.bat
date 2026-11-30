@@ -27,6 +27,11 @@ if exist "config_local.bat" (
     set "FAILED=1"
 )
 
+rem Usar nuevos puertos locales manteniendo configuraciones privadas existentes.
+rem Si una configuracion vieja solo tenia el origen anterior, adaptarlo en memoria.
+if /I "%CORS_ALLOWED_ORIGINS%"=="http://localhost:5173" set "CORS_ALLOWED_ORIGINS=http://localhost:15431"
+if not defined SERVER_PORT set "SERVER_PORT=18431"
+
 rem Este lanzador es local. En produccion establecer AUTH_LOCAL_HTTP=false y HTTPS.
 if not defined AUTH_LOCAL_HTTP set "AUTH_LOCAL_HTTP=true"
 call usar_mysql.bat >nul 2>&1
@@ -49,7 +54,7 @@ if not "%FAILED%"=="0" (
 )
 call :green "Todas las dependencias del backend estan disponibles."
 echo.
-echo Iniciando Spring Boot...
+echo Iniciando Spring Boot en http://localhost:%SERVER_PORT% ...
 call mvnw.cmd spring-boot:run
 set "RC=%ERRORLEVEL%"
 if not "%RC%"=="0" (

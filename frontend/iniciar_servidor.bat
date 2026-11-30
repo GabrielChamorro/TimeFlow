@@ -46,8 +46,8 @@ if not "%FAILED%"=="0" (
 
 call :green "Todas las dependencias del frontend estan disponibles."
 echo.
-echo Iniciando servidor Vite en http://localhost:5173/
-start /b cmd /c "timeout /t 5 /nobreak >nul && start http://localhost:5173/"
+echo Iniciando servidor Vite en http://localhost:15431/
+start /b cmd /c "timeout /t 5 /nobreak >nul && start http://localhost:15431/"
 call npm run dev
 set "RC=%ERRORLEVEL%"
 if not "%RC%"=="0" (

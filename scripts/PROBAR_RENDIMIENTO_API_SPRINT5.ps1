@@ -5,7 +5,7 @@ param(
     [ValidateSet('tareas','mensajes','usuarios','tipos-tarea')][string]$Endpoint = 'tareas',
     [ValidateRange(1,10000)][int]$Requests = 100,
     [ValidateRange(1,50)][int]$Concurrency = 5,
-    [string]$BaseUrl = 'http://localhost:8080',
+    [string]$BaseUrl = 'http://localhost:18431',
     [string]$Output = ''
 )
 $ErrorActionPreference = 'Stop'

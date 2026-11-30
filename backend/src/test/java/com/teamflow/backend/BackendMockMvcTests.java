@@ -129,7 +129,7 @@ class BackendMockMvcTests {
         when(usuarioRepository.findByEmail("admin@teamflow.com")).thenReturn(Optional.of(admin));
         when(usuarioRepository.findByEmailForUpdate("admin@teamflow.com")).thenReturn(Optional.of(admin));
 
-        mockMvc.perform(post("/api/auth/login").header("Origin","http://localhost:5173").header("X-TimeFlow-CSRF","1")
+        mockMvc.perform(post("/api/auth/login").header("Origin","http://localhost:15431").header("X-TimeFlow-CSRF","1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -153,7 +153,7 @@ class BackendMockMvcTests {
         when(usuarioRepository.findByEmail("admin@teamflow.com")).thenReturn(Optional.of(admin));
         when(usuarioRepository.findByEmailForUpdate("admin@teamflow.com")).thenReturn(Optional.of(admin));
 
-        mockMvc.perform(post("/api/auth/login").header("Origin","http://localhost:5173").header("X-TimeFlow-CSRF","1")
+        mockMvc.perform(post("/api/auth/login").header("Origin","http://localhost:15431").header("X-TimeFlow-CSRF","1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

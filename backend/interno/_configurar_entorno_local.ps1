@@ -73,7 +73,8 @@ try {
         'set "DB_USER=root"',
         ('set "DB_PASSWORD=' + $dbPassword + '"'),
         ('set "JWT_SECRET=' + $jwt + '"'),
-        'set "CORS_ALLOWED_ORIGINS=http://localhost:5173"',
+        'set "CORS_ALLOWED_ORIGINS=http://localhost:15431"',
+        'set "SERVER_PORT=18431"',
         'set "AUTH_LOCAL_HTTP=true"',
         ('set "INITIAL_ADMIN_EMAIL=' + $initialEmail + '"'),
         ('set "INITIAL_ADMIN_PASSWORD=' + $initialPassword + '"')

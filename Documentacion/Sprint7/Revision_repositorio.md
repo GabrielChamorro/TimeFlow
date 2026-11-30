@@ -29,3 +29,11 @@ No se ejecutó el instalador completo ni se hicieron operaciones sobre una base 
 Se conservaron las evidencias históricas del ZIP que no están excluidas por las reglas de Git. Sus fechas, resultados y estados corresponden a las ejecuciones originales.
 
 Se excluyen las compilaciones y las dependencias que se regeneran desde las fuentes. Las configuraciones privadas y los respaldos permanecen fuera del repositorio. El manual no contiene contraseñas de acceso y los ejemplos permitidos de entorno no contienen claves reales.
+
+## Actualización de puertos del 30 de noviembre de 2026
+
+Se incorporaron las fuentes modificadas de `TimeFlow_V0.5.23_Puertos_Personalizados.zip`. El frontend utiliza 15431 y el backend 18431. MySQL conserva 3306 y no se añadieron migraciones de base de datos.
+
+Se actualizaron el README y la guía de puertos. Se mantuvieron el manual y las evidencias anteriores, con una aclaración en el README porque el Word todavía describe los puertos de la entrega anterior.
+
+Las comprobaciones de esta actualización aprobaron 112 pruebas del frontend y 169 del backend. La compilación del frontend terminó correctamente. No se ejecutó el instalador completo ni se modificó una base MySQL real.
