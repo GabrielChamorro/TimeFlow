@@ -102,7 +102,7 @@ export default function ChatView({ currentUser, collaborators = [], messages = [
       <aside className="w-80 border-r border-slate-200 flex flex-col bg-slate-50">
         <div className="p-4 border-b border-slate-200 bg-slate-900 text-white flex justify-between items-center">
           <div>
-            <h3 className="font-bold text-sm">Mensajería TeamFlow</h3>
+            <h3 className="font-bold text-sm">Mensajería TimeFlow</h3>
             <p className="text-[10px] text-slate-400">Sesión: {currentUser?.nombre}</p>
           </div>
           <span className="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-indigo-600 text-white">

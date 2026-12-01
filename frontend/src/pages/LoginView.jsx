@@ -169,7 +169,7 @@ export default function LoginView({ onLogin }) {
             TF
           </div>
           <div>
-            <p className="text-base font-extrabold tracking-tight leading-none">TeamFlow</p>
+            <p className="text-base font-extrabold tracking-tight leading-none">TimeFlow</p>
             <p className="mt-1 text-xs text-slate-400">Gestión de trabajo y trazabilidad</p>
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function LoginView({ onLogin }) {
             </div>
             <div>
               <p className="text-base font-extrabold tracking-tight leading-none text-slate-900">
-                TeamFlow
+                TimeFlow
               </p>
               <p className="mt-1 text-xs text-slate-500">Gestión de trabajo y trazabilidad</p>
             </div>
@@ -356,7 +356,7 @@ export default function LoginView({ onLogin }) {
           </div>
 
           <p className="mt-6 text-center text-xs text-slate-400">
-            TeamFlow · Sistema Integrado
+            TimeFlow · Sistema Integrado
           </p>
         </div>
       </main>

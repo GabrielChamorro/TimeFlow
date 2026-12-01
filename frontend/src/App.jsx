@@ -606,7 +606,7 @@ export default function App() {
             TF
           </div>
           <div>
-            <h1 className="text-lg font-bold tracking-tight leading-none">TeamFlow</h1>
+            <h1 className="text-lg font-bold tracking-tight leading-none">TimeFlow</h1>
             <span className="text-[10px] text-slate-400">Sistema Conectado a BD</span>
           </div>
         </div>
