@@ -4,7 +4,7 @@ Plataforma web para registrar jornadas, organizar tareas y revisar el trabajo de
 
 ## Versión del repositorio
 
-El código corresponde a **V0.5.23-SNAPSHOT**, tomado del paquete `TimeFlow_V0.5.23_Puertos_Personalizados.zip`. Backend y frontend deben utilizarse juntos. El Sprint 7 se dedica a documentación y preparación de la entrega.
+El código corresponde a **V0.5.23-SNAPSHOT**, con base en `TimeFlow_V0.5.23_Puertos_Personalizados.zip` y las mejoras posteriores de Railway y permisos de evidencias. Backend y frontend deben utilizarse juntos. El Sprint 7 se dedica a documentación y preparación de la entrega.
 
 Se incluyen las fuentes, los instaladores, los archivos SQL, las pruebas y la documentación. Las compilaciones, las dependencias descargadas y las configuraciones privadas se generan en cada equipo y no se incluyen en Git.
 
@@ -58,9 +58,12 @@ El valor se guarda en MySQL y se conserva al reiniciar. La tabla `configuracion_
 
 ## Documentación
 
-Para publicar la aplicación completa en Railway, consultar la [guía de despliegue](Documentacion/Actual/RAILWAY_V0.5.23.md).
+La aplicación está disponible en [TimeFlow en Railway](https://timeflow-production-929b8da6.up.railway.app/). El dominio principal [timeflowchile.cl](https://timeflowchile.cl/) está activo con HTTPS válido. Para publicar la aplicación completa en Railway, consultar la [guía de despliegue](Documentacion/Actual/RAILWAY_V0.5.23.md).
 
 * [Manual de usuario con instalación y uso](Documentacion/Sprint7/Manual_de_usuario_TimeFlow.docx)
+* [Informe de avance del Sprint 7](Documentacion/Sprint7/Informe_Avance_Sprint7_TimeFlow.docx)
+* [Product Backlog actualizado](Documentacion/Actual/Product_Backlog_TimeFlow_V0.5.23.docx)
+* [Guías y planillas complementarias](Documentacion/Complementaria/)
 * [Plan del Sprint 7](Documentacion/Sprint7/TimeFlow_Sprint_Backlog_7.docx)
 * [Comprobaciones de esta actualización del repositorio](Documentacion/Sprint7/Revision_repositorio.md)
 * [Informe de cierre del Sprint 6](Documentacion/Sprint6/Informe_Cierre_Sprint6_TimeFlow_V0.5.23.docx)
@@ -95,3 +98,10 @@ Estas comprobaciones automáticas no sustituyen una revisión completa de la ins
 No publiques `config_local.bat`, archivos privados de entorno, contraseñas, claves, bases de datos ni respaldos. `.gitignore` también excluye `node_modules`, `dist`, `target`, herramientas descargadas y registros locales. Los ejemplos de configuración permitidos no contienen claves reales.
 
 Para revisar la instalación, conserva el registro de diagnóstico en el equipo y comunica el error sin compartir las claves locales.
+
+
+## Revisión del 1 de diciembre de 2026
+
+La página publicada usa el nombre TimeFlow y su icono TF. El Product Backlog edición 1.5 actualiza criterios de archivos, historial, desactivación y perfiles del mapa. El manual indica 25 archivos y 300 MB por tarea. Las planillas conservan las fórmulas y la aceptación pendiente.
+
+El documento 08 Revisión de alineación y modelos TimeFlow, en Documentacion/Complementaria, responde a los 43 puntos de la revisión recibida e incluye modelos actuales y mejoras incorporadas retrospectivamente. La presentación corregida está en Documentacion/Sprint7/Presentacion_final_TimeFlow.pptx. Los acuerdos de roles, las reuniones, la evaluación de uso y la aceptación formal mantienen sus pendientes reales.

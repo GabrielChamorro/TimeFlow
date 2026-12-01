@@ -1,0 +1,184 @@
+{
+  "Artefactos ágiles": [
+    [
+      "Corregido",
+      "Visión y acta localizadas en Documentacion del repositorio. Se incluyen en el inventario de entrega."
+    ],
+    [
+      "Corregido",
+      "Mapa de actores y relación con el backlog incorporados en este documento."
+    ],
+    [
+      "Corregido",
+      "Siete épicas declaradas y relacionadas con las 23 historias."
+    ],
+    [
+      "Corregido",
+      "Mapa de impacto y recorrido de historias incorporados como modelo reconstruido el 1 de diciembre."
+    ],
+    [
+      "Corregido",
+      "Arquitectura y relaciones de datos contrastadas con el esquema y los servicios actuales. No se presentan como diagramas históricos."
+    ],
+    [
+      "En curso",
+      "Backlogs de Sprint 6 y 7 localizados. El tablero y sus movimientos diarios reales siguen pendientes."
+    ],
+    [
+      "Pendiente",
+      "No existe una serie diaria comprobable para construir un burndown real."
+    ],
+    [
+      "Pendiente",
+      "Faltan registros reales de reuniones diarias con fecha y participantes."
+    ],
+    [
+      "Corregido",
+      "Pendientes e Incidencias contienen registros. Su cierre requiere el respaldo de cada caso."
+    ],
+    [
+      "Pendiente",
+      "Faltan actas reales de Review y Retrospectiva. El informe técnico no las sustituye."
+    ]
+  ],
+  "Desalineaciones Scrum": [
+    [
+      "Pendiente",
+      "El equipo debe designar quién prioriza y acepta, y quién facilita Scrum. No se asignan nombres sin acuerdo."
+    ],
+    [
+      "Pendiente",
+      "Falta una revisión real con decisión por requisito y responsable."
+    ],
+    [
+      "Corregido",
+      "Mejoras de Sprint 6 y 7 registradas retrospectivamente en este documento y enlazadas al backlog. Sin puntos retrospectivos inventados."
+    ],
+    [
+      "Pendiente",
+      "Los puntos originales son planificación. No hay datos para declarar velocidad aceptada real."
+    ],
+    [
+      "Corregido",
+      "Se declara Scrum con entregables formales del curso. La práctica de ceremonias sigue sujeta a evidencia."
+    ],
+    [
+      "Corregido",
+      "US 13 separa la función del mapa de RNF 2 y RNF 4. RNF 4 conserva su medición pendiente."
+    ],
+    [
+      "Corregido",
+      "US 08 actualiza formatos, límites, estado operativo y permisos."
+    ]
+  ],
+  "Pitch vs Documentación": [
+    [
+      "Corregido",
+      "La aplicación ya está online en timeflowchile.cl. El uso web no requiere instalar los servidores en cada computador. La instalación local es otra modalidad."
+    ],
+    [
+      "Corregido",
+      "Presentación actualizada a 0.5.23. SNAPSHOT identifica la compilación del código."
+    ],
+    [
+      "Corregido",
+      "Presentación usa 178 pruebas del servidor y 112 de interfaz del registro del 30 de noviembre. No suma grupos históricos."
+    ],
+    [
+      "Corregido",
+      "Se retira la garantía de cero vulnerabilidades. La revisión de seguridad conserva su fecha y alcance histórico."
+    ],
+    [
+      "Corregido",
+      "La presentación habla de bloqueo de edición desde la aplicación."
+    ],
+    [
+      "Corregido",
+      "El ahorro de seguimiento se presenta como beneficio esperado a medir en el piloto."
+    ],
+    [
+      "Descartado",
+      "El código actual muestra filtro e indicadores a ambos roles. Solo mover y autoorganizar nodos y cambiar la opción de evidencias son funciones administrativas. US 17 y 18 se alinean al código."
+    ],
+    [
+      "Corregido",
+      "La presentación indica confirmación de desactivación. Editar no se describe como eliminar."
+    ],
+    [
+      "Corregido",
+      "Pymes de 5 a 50 personas se presenta como segmento propuesto, pendiente de validar con entrevistas."
+    ]
+  ],
+  "Incongruencias entre docs": [
+    [
+      "Corregido",
+      "Nombre público TimeFlow y versión 0.5.23. SNAPSHOT se conserva como identificación técnica, sin afirmar aceptación formal o estabilidad certificada."
+    ],
+    [
+      "Corregido",
+      "Interfaz y pestaña usan TimeFlow. Las capturas anteriores conservan su texto original como evidencia histórica."
+    ],
+    [
+      "Corregido",
+      "US 19 aclara historial del equipo para administrador e historial propio para trabajador."
+    ],
+    [
+      "Corregido",
+      "US 11 habla de bloqueo de edición habitual. No promete imposibilidad absoluta de cambios administrativos externos."
+    ],
+    [
+      "Corregido",
+      "US 12 y 20 usan desactivar y conservar datos."
+    ],
+    [
+      "Corregido",
+      "Manual indica 60 MB por archivo, hasta 25 archivos y 300 MB acumulados por tarea."
+    ],
+    [
+      "Corregido",
+      "Se revisó el índice del manual. Se retira el párrafo suelto 23 si está presente. Se conservan páginas reales."
+    ],
+    [
+      "Pendiente",
+      "La evaluación de uso debe comprobar si se distinguen presencia y estado de tarea. No se cambia el significado del color sin esa prueba."
+    ],
+    [
+      "En curso",
+      "Se incorpora el estado de los 43 hallazgos de esta revisión. Los 45 elementos históricos conservan sus estados por fila en la matriz. No se declara cierre global."
+    ],
+    [
+      "Corregido",
+      "Riesgo de almacenamiento y respaldos por evidencias en MySQL agregado al plan de calidad."
+    ]
+  ],
+  "Plan de acción": [
+    [
+      "Corregido",
+      "PPT actualizada con cifras y promesas compatibles con el estado del producto."
+    ],
+    [
+      "Pendiente",
+      "Requiere acuerdo real del equipo sobre roles y reunión de revisión."
+    ],
+    [
+      "Pendiente",
+      "Registrar desde la fecha real de cada encuentro. No reconstruir asistentes ni trabajo diario supuesto."
+    ],
+    [
+      "Corregido",
+      "Historias retrospectivas identificadas, con criterios y relación con las originales."
+    ],
+    [
+      "Corregido",
+      "Modelos de actores, impacto, historias, arquitectura y datos incluidos con fecha y fuentes."
+    ],
+    [
+      "Corregido",
+      "Backlog edición 1.5 con US 08, 11, 12, 13, 17, 18, 19 y 20 alineadas."
+    ],
+    [
+      "Corregido",
+      "Revisión contrastada con el repositorio, los Word actuales y las dos planillas de seguimiento."
+    ]
+  ]
+}

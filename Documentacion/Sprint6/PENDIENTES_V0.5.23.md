@@ -1,5 +1,7 @@
 # Pendientes para el cierre del Sprint6
 
+Este archivo conserva el estado histórico de la revisión técnica inicial de V0.5.23. El informe Word posterior registra el cierre local del 16 de noviembre. Para el estado actualizado al 30 de noviembre, consultar el informe y backlog Word del Sprint 6, el avance del Sprint 7 y Documentacion/Actual/ENTREGA_V0.5.23.md. El despliegue Railway y los permisos compartidos son posteriores a este registro. La aceptación formal y las comprobaciones operativas pendientes mantienen su seguimiento.
+
 Recomendación: mantener abierto. V0.5.23 es una SNAPSHOT revisable con correcciones y regresión local; todavía no reúne todas las comprobaciones técnicas para llamarla candidata de cierre total. No requiere instalar versiones intermedias. No hay aceptación humana ni certificación productiva implícitas.
 
 | Pendiente | Motivo y evidencia faltante | Criterio de salida |

@@ -1,0 +1,39 @@
+{
+  "fecha": "2026-11-30T17:07:35-03:00",
+  "version": "0.5.23 SNAPSHOT",
+  "alcance": "Disponibilidad pública, HTTPS y carga del programa. Sin cambios en datos ni pruebas nuevas con sesión.",
+  "comprobaciones": [
+    {
+      "comprobacion": "Página principal con HTTPS válido",
+      "url": "https://timeflowchile.cl/",
+      "estado_http": 200,
+      "resultado": "Aprobada"
+    },
+    {
+      "comprobacion": "Carga del archivo principal de la aplicación",
+      "url": "https://timeflowchile.cl/assets/index-giynQndt.js",
+      "estado_http": 200,
+      "sha256": "f15785fc34b1b34350580cc3e01678e51a486ec06ccf64d78f5c034bf07b86a1",
+      "resultado": "Aprobada"
+    },
+    {
+      "comprobacion": "Página principal con HTTPS válido",
+      "url": "https://timeflow-production-929b8da6.up.railway.app/",
+      "estado_http": 200,
+      "resultado": "Aprobada"
+    },
+    {
+      "comprobacion": "Carga del archivo principal de la aplicación",
+      "url": "https://timeflow-production-929b8da6.up.railway.app/assets/index-giynQndt.js",
+      "estado_http": 200,
+      "sha256": "f15785fc34b1b34350580cc3e01678e51a486ec06ccf64d78f5c034bf07b86a1",
+      "resultado": "Aprobada"
+    },
+    {
+      "comprobacion": "El dominio propio entrega la misma aplicación que Railway",
+      "resultado": "Aprobada"
+    }
+  ],
+  "evidencia_anterior": "Capturas aportadas del uso online con administrador y trabajador del 30 de noviembre.",
+  "reservas": "Respaldo y recuperación online, carga, aceptación y ensayos se mantienen pendientes."
+}

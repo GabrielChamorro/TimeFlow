@@ -32,3 +32,17 @@ Este esquema está pensado para una base nueva. No sustituye las migraciones de 
 ## Comprobación
 
 Verificar que finalice la compilación, aparezca el inicio correcto de Spring y se creen las tablas. Abrir el dominio HTTPS, iniciar sesión con la cuenta inicial y comprobar una tarea y una jornada. No se considera verificado el despliegue solo porque el servicio indique Online.
+
+## Estado del 30 de noviembre de 2026
+
+La aplicación está disponible en https://timeflow-production-929b8da6.up.railway.app/. El puerto público de destino del servicio es 8080, asignado mediante PORT. El valor permitido de origen incluye la dirección Railway y https://timeflowchile.cl.
+
+El dominio raíz timeflowchile.cl está agregado al servicio, sin añadir un dominio www. Cloudflare conserva el CNAME raíz hacia b7lycyqk.up.railway.app y el TXT de verificación proporcionado por Railway. Los registros del correo siguen dirigidos a su servidor anterior. NIC Chile ya publicó frida.ns.cloudflare.com y olof.ns.cloudflare.com. Railway ya verificó el dominio y el certificado HTTPS es válido. Las pruebas de publicación online quedaron listas el 30 de noviembre a las 17:07 de Chile.
+
+Antes de considerar terminada la operación online deben registrarse el recorrido completo de ambos roles, la consulta compartida de evidencias activada y desactivada, y una recuperación de respaldo en destino. La cuenta Railway está en periodo de prueba, por lo que deben revisarse su consumo y continuidad sin inferir un costo mensual definitivo.
+
+## Pruebas de publicación online listas
+
+El 30 de noviembre de 2026 a las 17:07 de Chile se aprobaron cinco comprobaciones: página principal con HTTPS válido en el dominio propio, carga de su archivo principal, página principal con HTTPS válido en Railway, carga de su archivo principal y coincidencia del programa entregado por ambos accesos. Las cuatro solicitudes respondieron HTTP 200 y los archivos del programa tuvieron el mismo SHA256.
+
+El registro está en Evidencias/Sprint7/2026-11-30/Pruebas_online_verificadas.json. RNF 2 queda comprobado online. Las capturas aportadas anteriormente conservan el uso con administrador y trabajador. Esta comprobación no modifica datos ni añade una prueba nueva con sesión. La recuperación de respaldos, el rendimiento, los casos operativos restantes y la aceptación formal mantienen sus propios pendientes.
