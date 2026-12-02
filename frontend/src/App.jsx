@@ -724,7 +724,7 @@ export default function App() {
           )}
           {activeTab === "monitoreo" && (
             <MonitoringView
-              collaborators={collaborators.filter((c) => c.rol !== "admin")}
+              collaborators={collaborators}
               presence={presence}
               tasks={demoSprint5 ? demoTasks : tasks}
               currentUser={demoSprint5 ? { ...currentUser, rol: "trabajador" } : currentUser}

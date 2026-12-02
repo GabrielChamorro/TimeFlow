@@ -3,6 +3,7 @@ import { getDependencyIds } from "../utils/mapLayout.js";
 import PresenceDot from "../components/PresenceDot.jsx";
 import EvidenceSharingControl from "../components/EvidenceSharingControl.jsx";
 import { presenceValue } from "../utils/presence.js";
+import { filterTasksByCollaborator } from "../utils/collaboratorFilter.js";
 import {
   NODE_WIDTH, buildDependencyCurve, createAutoLayout, createDefaultPositions, createDependencyEdges, dependencyChainIds, fitNodes, isEdgeVisible, isNodeVisible,
 } from "../utils/mapLayout";
@@ -181,10 +182,14 @@ export default function MonitoringView({
 
   const defaultPositions = useMemo(() => createDefaultPositions(tasks), [tasks]);
 
-  const filteredTasks = useMemo(() => {
-    if (selectedCollaborator === "todos") return tasks;
-    return tasks.filter((task) => task.asignadoA === selectedCollaborator);
-  }, [tasks, selectedCollaborator]);
+  useEffect(() => {
+    if (selectedCollaborator !== "todos" && !collaborators.some((person) => String(person.id) === selectedCollaborator)) {
+      setSelectedCollaborator("todos");
+    }
+  }, [collaborators, selectedCollaborator]);
+
+  const filteredTasks = useMemo(() => filterTasksByCollaborator(tasks, collaborators, selectedCollaborator),
+    [tasks, collaborators, selectedCollaborator]);
 
   const positionedTasks = useMemo(() => {
     return filteredTasks.map((task) => {
@@ -490,6 +495,7 @@ export default function MonitoringView({
         <div className="flex items-center gap-3">
           <label className="text-xs text-slate-400 font-semibold">Filtrar por:</label>
           <select
+            aria-label="Filtrar por colaborador"
             value={selectedCollaborator}
             disabled={autoSaving}
             onChange={(event) => {
@@ -499,10 +505,10 @@ export default function MonitoringView({
             }}
             className="bg-slate-800 text-slate-200 border border-slate-700 text-xs px-3 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
           >
-            <option value="todos">Todos los colaboradores ({tasks.length})</option>
+            <option value="todos">Todos los colaboradores ({collaborators.length})</option>
             {collaborators.map((collaborator) => (
-              <option key={collaborator.id} value={collaborator.nombre}>
-                {collaborator.nombre}
+              <option key={collaborator.id} value={String(collaborator.id)}>
+                {collaborator.nombre}{String(collaborator.id) === String(currentUser?.id) ? " (Tú)" : ""}
               </option>
             ))}
           </select>
