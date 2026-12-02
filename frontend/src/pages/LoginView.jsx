@@ -112,12 +112,6 @@ const FEATURES = [
   },
 ];
 
-// Correos de demostración
-const DEMO_ACCOUNTS = [
-  { label: "Trabajador", email: "gabriel@teamflow.com" },
-  { label: "Admin", email: "admin@teamflow.com" },
-];
-
 export default function LoginView({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -329,30 +323,6 @@ export default function LoginView({ onLogin }) {
               </button>
             </form>
 
-            {/* Cuentas de demostración */}
-            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
-                Cuentas de prueba rápida
-              </p>
-              <ul className="mt-2 space-y-1.5">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <li key={acc.email} className="flex items-center justify-between gap-3 text-xs">
-                    <span className="font-semibold text-slate-700">{acc.label}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEmail(acc.email);
-                        setError("");
-                      }}
-                      className="font-mono text-slate-600 hover:text-indigo-600 underline decoration-slate-300 underline-offset-2 focus:outline-none focus-visible:text-indigo-600"
-                      title="Rellenar correo automáticamente"
-                    >
-                      {acc.email}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <p className="mt-6 text-center text-xs text-slate-400">
