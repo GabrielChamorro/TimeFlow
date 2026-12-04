@@ -4,7 +4,7 @@ Plataforma web para registrar jornadas, organizar tareas y revisar el trabajo de
 
 ## Versión del repositorio
 
-El código corresponde a **V0.5.23-SNAPSHOT**, con base en `TimeFlow_V0.5.23_Puertos_Personalizados.zip` y las mejoras posteriores de Railway y permisos de evidencias. Backend y frontend deben utilizarse juntos. El Sprint 7 se dedica a documentación y preparación de la entrega.
+El código corresponde a **V1.0.0**, con base en `TimeFlow_V0.5.23_Puertos_Personalizados.zip` y las mejoras posteriores de Railway y permisos de evidencias. Backend y frontend deben utilizarse juntos. Los sprints 6 y 7 están cerrados por confirmación del responsable el 4 de diciembre de 2026. La versión 1.0 conserva el funcionamiento de la última versión probada.
 
 Se incluyen las fuentes, los instaladores, los archivos SQL, las pruebas y la documentación. Las compilaciones, las dependencias descargadas y las configuraciones privadas se generan en cada equipo y no se incluyen en Git.
 

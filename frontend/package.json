@@ -1,7 +1,7 @@
 {
   "name": "timeflow",
   "private": true,
-  "version": "0.5.23-SNAPSHOT",
+  "version": "1.0.0",
   "author": "Gabriel Chamorro, Diego Arias",
   "type": "module",
   "scripts": {

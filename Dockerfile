@@ -13,5 +13,5 @@ RUN chmod +x mvnw && ./mvnw -B -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=backend /build/target/backend-0.5.23-SNAPSHOT.jar app.jar
+COPY --from=backend /build/target/backend-1.0.0.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
