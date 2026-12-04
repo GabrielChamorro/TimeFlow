@@ -200,3 +200,23 @@
 
 .tf-ui-chat-history { animation: tf-ui-fade-in 145ms ease-out both; }
 .tf-ui-item { animation: tf-ui-fade-in 130ms ease-out both; }
+
+.tf-presence-list {
+  scrollbar-width: auto;
+  scrollbar-color: #6366f1 #e2e8f0;
+}
+.tf-presence-list::-webkit-scrollbar {
+  height: 12px;
+}
+.tf-presence-list::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+.tf-presence-list::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+}
+.tf-presence-list::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}

@@ -22,8 +22,8 @@ export default function TeamPresenceList({ members }) {
   }, []);
 
   return <div ref={listRef} role="list" aria-label="Presencia laboral de colaboradores" tabIndex={0}
-    className="mt-2 flex min-w-0 gap-2 overflow-x-auto overflow-y-hidden pb-1 focus-visible:outline-2 focus-visible:outline-indigo-500"
-    title="Usa la rueda del ratón o desplaza hacia los lados para ver más personas">
+    className="tf-presence-list mt-2 flex min-w-0 gap-2 overflow-x-scroll overflow-y-hidden pb-2 focus-visible:outline-2 focus-visible:outline-indigo-500"
+    title="Arrastra la barra inferior o usa la rueda del ratón para ver más personas">
     {members.map(member => <span role="listitem" key={member.id} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 px-2 py-1">
       <PresenceDot value={member.presente} name={member.nombre}/>{member.nombre}
     </span>)}
