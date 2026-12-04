@@ -321,8 +321,13 @@ export default function App() {
   };
 
   const handleSelectTaskOnMap = (task) => {
-    setHighlightedTaskId(task?.id ?? null);
+    setHighlightedTaskId(null);
     setSelectedTask(task);
+  };
+
+  const handleSelectDemoTaskOnMap = (task) => {
+    setHighlightedTaskId(null);
+    setSelectedDemoTask(task);
   };
 
   const handleUploadEvidence = async (taskId, file) => {
@@ -728,10 +733,11 @@ export default function App() {
               presence={presence}
               tasks={demoSprint5 ? demoTasks : tasks}
               currentUser={demoSprint5 ? { ...currentUser, rol: "trabajador" } : currentUser}
-              onSelectTask={demoSprint5 ? setSelectedDemoTask : handleSelectTaskOnMap}
+              onSelectTask={demoSprint5 ? handleSelectDemoTaskOnMap : handleSelectTaskOnMap}
+              onToggleDependencies={(taskId) => setHighlightedTaskId(previous => String(previous) === String(taskId) ? null : taskId)}
               onMoveTask={demoSprint5 ? undefined : handleMoveTask}
               onApplyAutoLayout={demoSprint5 ? undefined : handleApplyAutoLayout}
-              selectedTaskId={demoSprint5 ? selectedDemoTask?.id : highlightedTaskId}
+              selectedTaskId={highlightedTaskId}
               onClearSelection={() => setHighlightedTaskId(null)}
             />
           )}

@@ -61,7 +61,7 @@ function DependencyArrow({ previous, task, highlighted }) {
   const haloColor = highlighted ? '#22d3ee' : '#0f172a';
 
   return (
-    <g className="tf-flow-line">
+    <g className="tf-flow-line" data-highlighted={highlighted}>
       <path
         d={curve.d}
         fill="none"
@@ -108,6 +108,7 @@ export default function MonitoringView({
   tasks = [],
   currentUser,
   onSelectTask,
+  onToggleDependencies,
   onMoveTask,
   onApplyAutoLayout,
   selectedTaskId,
@@ -366,6 +367,10 @@ export default function MonitoringView({
 
   const handleNodePointerDown = (event, task) => {
     if (event.button !== 0) return;
+    if (event.target.closest("button")) {
+      event.stopPropagation();
+      return;
+    }
 
     canvasHasMoved.current = false;
     event.stopPropagation();
@@ -604,7 +609,11 @@ export default function MonitoringView({
       <div className="flex flex-wrap gap-3 text-xs text-slate-500 px-2">
         <span>↳ Flecha celeste: dependencia entre tareas</span>
         <span>Línea gris: orden normal del mapa</span>
-        {selectedTaskId != null && <span className="font-semibold text-cyan-700">Las tareas previas de la selección se resaltan en celeste.</span>}
+        {selectedTaskId == null
+          ? <span>Pulsa Dependencias en la cabecera de una tarea para resaltar sus tareas previas.</span>
+          : <span role="status" className="font-semibold text-cyan-700">{selectedDependencies.size
+            ? "Las tareas previas de la selección se resaltan en celeste."
+            : "Esta tarea no tiene tareas previas en el mapa."}</span>}
       </div>
       {isAdmin && autoPreview && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-500/40 bg-slate-900 px-4 py-3 text-xs text-cyan-50" role="region" aria-label="Vista previa de organización automática">
@@ -719,17 +728,9 @@ export default function MonitoringView({
             return (
               <div
                 key={task.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`Abrir tarea ${task.nombre}`}
+                role="group"
+                aria-label={`Tarea ${task.nombre}`}
                 onClick={() => handleNodeClick(task)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    // El teclado no debe quedar bloqueado por un arrastre anterior del lienzo.
-                    onSelectTask?.(task);
-                  }
-                }}
                 onPointerDown={(event) => handleNodePointerDown(event, task)}
                 onPointerMove={handleNodePointerMove}
                 onPointerUp={handleNodePointerUp}
@@ -764,10 +765,25 @@ export default function MonitoringView({
                   </span>
                 </div>
 
-                {getDependencyIds(task).length > 0 && <span className="inline-flex mb-1 text-[9px] px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200">↳ {getDependencyIds(task).length} {getDependencyIds(task).length === 1 ? "tarea previa" : "tareas previas"}</span>}
+                <button
+                  type="button"
+                  aria-label={`Dependencias de ${task.nombre}`}
+                  aria-pressed={isSelected}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onToggleDependencies?.(task.id);
+                  }}
+                  className={`mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${isSelected
+                    ? "bg-cyan-400 border-cyan-300 text-slate-950"
+                    : "bg-cyan-500/10 border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/25"}`}
+                  title="Mostrar u ocultar las tareas previas y sus flechas"
+                >Dependencias ({getDependencyIds(task).length})</button>
                 {isDependency && <span className="inline-flex mb-1 text-[9px] px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-bold">Dependencia seleccionada</span>}
                 <h4 className="text-xs font-bold text-slate-100 truncate leading-tight" title={task.nombre}>
-                  {task.nombre}
+                  <button type="button" aria-label={`Abrir tarea ${task.nombre}`} className="block w-full truncate text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300"
+                    onClick={(event) => { event.stopPropagation(); onSelectTask?.(task); }}>
+                    {task.nombre}
+                  </button>
                 </h4>
 
                 <div className="text-[10px] text-slate-400 mt-1 space-y-0.5">

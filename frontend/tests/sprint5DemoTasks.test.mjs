@@ -35,7 +35,8 @@ test("el detalle ficticio está separado de las funciones de escritura", () => {
 test("los clics en los nodos de demostración abren su propio detalle", () => {
   // Evita volver al onSelectTask vacío de V0.5.1. El clic real se prueba en navegador.
   const source = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
-  assert.match(source, /onSelectTask=\{demoSprint5 \? setSelectedDemoTask : handleSelectTaskOnMap\}/);
+  assert.match(source, /onSelectTask=\{demoSprint5 \? handleSelectDemoTaskOnMap : handleSelectTaskOnMap\}/);
+  assert.match(source, /const handleSelectDemoTaskOnMap = \(task\) => \{\s*setHighlightedTaskId\(null\);\s*setSelectedDemoTask\(task\);/);
   assert.match(source, /onMoveTask=\{demoSprint5 \? undefined : handleMoveTask\}/);
   assert.match(source, /<DemoTaskModal\s+task=\{selectedDemoTask\}/);
 });
