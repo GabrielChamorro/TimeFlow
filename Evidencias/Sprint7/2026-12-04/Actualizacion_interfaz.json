@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-12-04",
+  "codigo_interfaz": "17faf57",
+  "cambios": [
+    "Historial con filtros y tabla rediseñados",
+    "Contador de colaboradores e inclusión de la cuenta propia",
+    "Cabecera de dependencias separada del detalle",
+    "Posición inicial de tareas sin superposición con posiciones guardadas"
+  ],
+  "interfaz": {
+    "pruebas": 122,
+    "aprobadas": 122,
+    "fallidas": 0,
+    "compilacion": "correcta"
+  },
+  "navegador": {
+    "perfiles": [
+      "administrador",
+      "trabajador"
+    ],
+    "entorno": "Interfaz compilada y API simulada con datos de ejemplo",
+    "casos": [
+      "Buscar y filtrar por fecha",
+      "Cambiar página y tamaño de página",
+      "Abrir detalles",
+      "Mostrar vacío y errores",
+      "Vista móvil sin desbordamiento de la página",
+      "Resaltar dependencias con clic y teclado",
+      "Abrir tareas sin resaltar",
+      "Conservar arrastre del administrador",
+      "Evitar posiciones ocupadas por otros nodos"
+    ]
+  },
+  "publicacion": {
+    "url": "https://timeflowchile.cl/",
+    "http": 200,
+    "archivo": "/assets/index-BXZsLyvg.js"
+  },
+  "servidor_repetido_en_esta_revision": false,
+  "auditoria_seguridad_repetida_en_esta_revision": false,
+  "ppt_definitiva": {
+    "archivo_original": "C:\\Users\\EX0_Terra\\Downloads\\Presentación final TimeFlow pruebas explicadas.pptx",
+    "sha256": "f3ef3a697da130c3314725dcc00785da73dc3a402f476cc7d9191fb178133ced",
+    "contenido": "Copia exacta, sin cambios"
+  },
+  "pendientes": [
+    "Aceptación formal",
+    "Ensayo de defensa",
+    "Evaluación de uso con participantes",
+    "Comprobaciones operativas y recuperación pendientes del informe"
+  ]
+}

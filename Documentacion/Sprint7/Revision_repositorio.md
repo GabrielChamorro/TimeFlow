@@ -55,3 +55,12 @@ La aplicación está disponible en Railway. NIC Chile ya publicó los nuevos ser
 El 30 de noviembre de 2026 a las 17:07 de Chile se aprobaron cinco comprobaciones: página principal con HTTPS válido en el dominio propio, carga de su archivo principal, página principal con HTTPS válido en Railway, carga de su archivo principal y coincidencia del programa entregado por ambos accesos. Las cuatro solicitudes respondieron HTTP 200 y los archivos del programa tuvieron el mismo SHA256.
 
 El registro está en Evidencias/Sprint7/2026-11-30/Pruebas_online_verificadas.json. RNF 2 queda comprobado online. Las capturas aportadas anteriormente conservan el uso con administrador y trabajador. Esta comprobación no modifica datos ni añade una prueba nueva con sesión. La recuperación de respaldos, el rendimiento, los casos operativos restantes y la aceptación formal mantienen sus propios pendientes.
+
+
+## Actualización del 4 de diciembre de 2026
+
+Código de interfaz comprobado: `17faf57`. El historial presenta filtros alineados, estados destacados, navegación y estados vacíos o de error. El mapa incluye cabeceras de dependencias, apertura del detalle sin resaltado y nuevas posiciones que evitan nodos ya ubicados.
+
+Las 122 pruebas de interfaz y la compilación aprobaron. La comprobación de navegador cubrió administrador y trabajador con datos de ejemplo y respuestas controladas. La versión nueva se verificó por HTTPS en timeflowchile.cl. No se repitieron las pruebas del servidor ni las auditorías de seguridad. Las evidencias están en `Evidencias/Sprint7/2026-12-04`.
+
+Se actualizaron el manual de 25 páginas, el informe y el backlog del Sprint 7. La presentación final es una copia exacta de la PPT definitiva recibida del responsable. El cierre del Sprint 6 conserva su carácter histórico. El ensayo, la evaluación de uso y la aceptación formal no se consideran realizados por esta actualización.
