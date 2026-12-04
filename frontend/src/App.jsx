@@ -7,7 +7,7 @@ import { TaskClockContext } from "./config/taskClockContext.js";
 import { newerJornada, taskRefreshNeeded } from "./utils/taskClock.js";
 import WorkdayView from "./pages/WorkdayView";
 import useTeamPresence from "./hooks/useTeamPresence.js";
-import { reuseUnchangedTasks, completedTaskSignature } from "./utils/taskSyncState.js";
+import { reuseUnchangedTasks, completedTaskSignature, mergeTaskSyncMetadata, withCurrentOwnerNames } from "./utils/taskSyncState.js";
 import HistoryView from "./pages/HistoryView.jsx";
 import MonitoringView from "./pages/MonitoringView";
 import TaskTypesView from "./pages/TaskTypesView";
@@ -127,6 +127,16 @@ export default function App() {
     }
   }, [setTasks]);
 
+  const handleUsersChanged = useCallback((users) => {
+    setCollaborators(users);
+    setTasks(previous => withCurrentOwnerNames(previous, users));
+    setCurrentUser(previous => {
+      const own = users.find(user => String(user.id) === String(previous?.id));
+      return own && own.nombre !== previous.nombre ? { ...previous, nombre: own.nombre } : previous;
+    });
+    setHistoryRefresh(value => value + 1);
+  }, [setTasks]);
+
   useEffect(() => {
     if (!isAuthenticated) return;
     const epoch = ++sessionEpoch.current;
@@ -141,9 +151,8 @@ export default function App() {
     setJornada(current => newerJornada(current, taskSync.ownJornada));
     if (taskSync.receivedMono < lastTaskWrite.current) return;
     if (!taskRefreshNeeded(tasks, taskSync.tasks)) {
-      const records = new Map(taskSync.tasks.map(t => [String(t.id), t.ultimoRegistroId]));
-      if (tasks.some(t => t.ultimoRegistroId !== records.get(String(t.id))))
-        setTasks(previous => previous.map(t => t.ultimoRegistroId === records.get(String(t.id)) ? t : { ...t, ultimoRegistroId: records.get(String(t.id)) }));
+      const merged = mergeTaskSyncMetadata(tasks, taskSync.tasks);
+      if (merged !== tasks) setTasks(merged);
       return;
     }
     let cancelled = false;
@@ -782,7 +791,7 @@ export default function App() {
           )}
 
           {activeTab === "usuarios" && currentUser?.rol === "admin" && (
-            <Usuarios onUsuariosChange={setCollaborators} currentUser={currentUser} onSessionInvalidated={handleLogout} />
+            <Usuarios onUsuariosChange={handleUsersChanged} currentUser={currentUser} onSessionInvalidated={handleLogout} />
           )}
         </main>
       </div>

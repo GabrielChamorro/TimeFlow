@@ -53,6 +53,7 @@ export default function TaskModal({
   const isAdmin = currentUser.rol === "admin";
   const evidencePolicy = useEvidenceSharing(currentUser.id);
   const liveTask = allTasks.find(item => String(item.id) === String(task.id));
+  const responsableVisible = liveTask?.asignadoA ?? task.asignadoA;
   // Bloquear también si otra sesión acaba de aprobar. Conservar la versión base/borrador para los 409.
   const visibleState = liveTask?.estado || task.estado;
   const isLocked = visibleState === "Finalizada";
@@ -178,7 +179,7 @@ export default function TaskModal({
 
         {!isOwner && !isAdmin && !isLocked && (
           <div className="mt-3 p-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-600 text-xs font-medium">
-            Modo solo lectura: solo <strong>{task.asignadoA}</strong> puede modificar esta bitácora.
+            Modo solo lectura: solo <strong>{responsableVisible}</strong> puede modificar esta bitácora.
           </div>
         )}
 
@@ -193,7 +194,7 @@ export default function TaskModal({
           <div className="grid grid-cols-2 gap-3 text-slate-600 text-xs">
             <div>
               <p className="text-slate-400">Responsable</p>
-              <p className="font-semibold text-slate-800">{task.asignadoA}</p>
+              <p className="font-semibold text-slate-800">{responsableVisible}</p>
             </div>
             <div>
               <p className="text-slate-400">Fecha de la tarea</p>

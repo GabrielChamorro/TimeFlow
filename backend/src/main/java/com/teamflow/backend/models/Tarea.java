@@ -32,6 +32,8 @@ public class Tarea {
     private String tipo;
     @Column(name = "asignado_a")
     private String asignadoA;
+    @Transient
+    private String nombreResponsableActual;
 
     // Identidad estable del responsable. El nombre se mantiene para mostrarlo en pantalla.
     @Column(name = "asignado_usuario_id")
@@ -115,8 +117,10 @@ public class Tarea {
     public String getTipo() { return tipo; }
     public void setTipo(String tipo) { this.tipo = tipo; }
 
-    public String getAsignadoA() { return asignadoA; }
-    public void setAsignadoA(String asignadoA) { this.asignadoA = asignadoA; }
+    public String getAsignadoA() { return nombreResponsableActual != null ? nombreResponsableActual : asignadoA; }
+    public void setAsignadoA(String asignadoA) { this.asignadoA = asignadoA; this.nombreResponsableActual = null; }
+    // Solo para la respuesta: no reescribe la tarea ni su versión al renombrar una cuenta.
+    public void mostrarNombreResponsable(String nombre) { this.nombreResponsableActual = nombre; }
     public Long getAsignadoUsuarioId() { return asignadoUsuarioId; }
     public void setAsignadoUsuarioId(Long asignadoUsuarioId) { this.asignadoUsuarioId = asignadoUsuarioId; }
 

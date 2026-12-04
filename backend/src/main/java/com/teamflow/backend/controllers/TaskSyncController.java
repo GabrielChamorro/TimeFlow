@@ -19,7 +19,7 @@ public class TaskSyncController {
     public TaskSyncController(JdbcTemplate jdbc, UsuarioRepository usuarios, JornadaService jornadas) {
         this.jdbc=jdbc; this.usuarios=usuarios; this.jornadas=jornadas;
     }
-    public record Clock(Long id, Long version, String estado, Long tiempoAcumuladoMs, Long tiempoInicioMs, Long ultimoRegistroId) {}
+    public record Clock(Long id, Long version, String estado, Long tiempoAcumuladoMs, Long tiempoInicioMs, Long ultimoRegistroId, String asignadoA) {}
     @GetMapping public ResponseEntity<?> consultar(Authentication auth) {
         var usuario=auth==null?null:usuarios.findByEmail(auth.getName()).orElse(null);
         if(usuario==null||"inactivo".equalsIgnoreCase(usuario.getEstado()))return ResponseEntity.status(401).build();
@@ -29,16 +29,16 @@ public class TaskSyncController {
         boolean nombreUnico=homonimos!=null&&homonimos.size()==1&&usuario.getId().equals(homonimos.get(0).getId());
         var tareas=jdbc.query("""
             SELECT t.id,t.version,t.estado,t.asignado_usuario_id,t.asignado_a,
-              t.tiempo_acumulado_ms,t.tiempo_inicio_ms,
+              t.tiempo_acumulado_ms,t.tiempo_inicio_ms,COALESCE(u.nombre,t.asignado_a) AS responsable_actual,
               (SELECT MAX(r.id) FROM tarea_registros r WHERE r.tarea_id=t.id) AS ultimo_registro_id
-            FROM tareas t WHERE t.activo=1 ORDER BY t.id
+            FROM tareas t LEFT JOIN usuarios u ON u.id=t.asignado_usuario_id WHERE t.activo=1 ORDER BY t.id
             """,(rs,row)->{
                 Long owner=rs.getObject("asignado_usuario_id",Long.class);
                 boolean puedeLeer=admin || (owner!=null?owner.equals(usuario.getId()):nombreUnico&&usuario.getNombre().equalsIgnoreCase(rs.getString("asignado_a")));
                 return new Clock(rs.getLong("id"),rs.getObject("version",Long.class),rs.getString("estado"),
                     puedeLeer?rs.getObject("tiempo_acumulado_ms",Long.class):null,
                     puedeLeer?rs.getObject("tiempo_inicio_ms",Long.class):null,
-                    puedeLeer?rs.getObject("ultimo_registro_id",Long.class):null);
+                    puedeLeer?rs.getObject("ultimo_registro_id",Long.class):null,rs.getString("responsable_actual"));
             });
         var body=new LinkedHashMap<String,Object>();
         body.put("tasks",tareas);body.put("ownJornada",jornadas.obtenerUltima(usuario.getId()).orElse(null));

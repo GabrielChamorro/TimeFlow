@@ -53,6 +53,7 @@ public class TareaController {
         Usuario usuario = obtenerUsuarioAutenticado(authentication);
         if (usuario == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         List<Tarea> activas = tareaRepository.findByActivoTrue();
+        nombresActuales(activas);
         if (esAdmin(usuario)) return ResponseEntity.ok(activas);
         // Mantener nodos y conexiones del mapa compartido sin exponer
         // bitacoras, descripciones privadas o evidencias de otras cuentas.
@@ -244,6 +245,7 @@ public class TareaController {
         }
 
         Tarea actualizada = tareaRepository.save(tarea);
+        if (actualizada != null) nombresActuales(List.of(actualizada));
         return ResponseEntity.ok(actualizada);
     }
 
@@ -254,6 +256,7 @@ public class TareaController {
         Tarea tarea = tareaRepository.findById(id).orElse(null);
         if (tarea == null || !tarea.isActivo()) return ResponseEntity.notFound().build();
         if (!TaskAccessRules.puedeLeer(usuario, tarea, usuarioRepository)) return ResponseEntity.status(403).build();
+        nombresActuales(List.of(tarea));
         return ResponseEntity.ok(tarea);
     }
 
@@ -363,7 +366,9 @@ public class TareaController {
         }
         tarea.setPosicionX(posicionX);
         tarea.setPosicionY(posicionY);
-        return ResponseEntity.ok(tareaRepository.save(tarea));
+        Tarea guardada = tareaRepository.save(tarea);
+        if (guardada != null) nombresActuales(List.of(guardada));
+        return ResponseEntity.ok(guardada);
     }
 
     @DeleteMapping("/{id}")
@@ -410,7 +415,18 @@ public class TareaController {
         if (tarea == null || tarea.isActivo()) return ResponseEntity.notFound().build();
         com.teamflow.backend.services.TaskClockRules.transicionar(tarea, tarea.getEstado(), true, System.currentTimeMillis());
         tarea.setActivo(true);
-        return ResponseEntity.ok(tareaRepository.save(tarea));
+        Tarea guardada = tareaRepository.save(tarea);
+        if (guardada != null) nombresActuales(List.of(guardada));
+        return ResponseEntity.ok(guardada);
+    }
+
+    private void nombresActuales(List<Tarea> tareas) {
+        var ids = tareas.stream().map(Tarea::getAsignadoUsuarioId).filter(java.util.Objects::nonNull).distinct().toList();
+        if (ids.isEmpty()) return;
+        var nombres = new java.util.HashMap<Long, String>();
+        // Una sola consulta para todo el mapa. Incluye cuentas inactivas vinculadas por ID.
+        usuarioRepository.findAllById(ids).forEach(u -> nombres.put(u.getId(), u.getNombre()));
+        tareas.forEach(t -> t.mostrarNombreResponsable(nombres.get(t.getAsignadoUsuarioId())));
     }
 
     private Tarea vistaMapa(Tarea original) {
