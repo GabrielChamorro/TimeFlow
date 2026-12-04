@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ENDPOINTS, apiFetch } from "../config/api_interaccion_backend.js";
+import { TaskClockContext } from "../config/taskClockContext.js";
 
 export default function TaskRecords({ taskId, canAdd = false, kind = "NOTA", refreshTag }) {
+  const directoryVersion = useContext(TaskClockContext)?.directoryVersion;
   const [page, setPage] = useState(0);
   const [data, setData] = useState({ content: [], totalPages: 0, totalElements: 0 });
   const [draft, setDraft] = useState("");
@@ -19,7 +21,7 @@ export default function TaskRecords({ taskId, canAdd = false, kind = "NOTA", ref
     }).catch(() => { if (!cancelled) setError("No se pudo cargar el historial. Tu nota se conserva."); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [url, kind, page, refresh, refreshTag]);
+  }, [url, kind, page, refresh, refreshTag, directoryVersion]);
   const add = async () => {
     if (pending || !draft.trim()) return;
     setPending(true); setError("");

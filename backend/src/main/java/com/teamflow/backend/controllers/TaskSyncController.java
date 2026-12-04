@@ -41,6 +41,9 @@ public class TaskSyncController {
                     puedeLeer?rs.getObject("ultimo_registro_id",Long.class):null,rs.getString("responsable_actual"));
             });
         var body=new LinkedHashMap<String,Object>();
+        // Detectar renombres de cualquier autor, incluso si escribió en una tarea ajena.
+        Long directoryVersion=jdbc.queryForObject("SELECT COALESCE(SUM(version),0) FROM usuarios",Long.class);
+        body.put("directoryVersion",String.valueOf(directoryVersion==null?0:directoryVersion));
         body.put("tasks",tareas);body.put("ownJornada",jornadas.obtenerUltima(usuario.getId()).orElse(null));
         body.put("serverNowMs",System.currentTimeMillis());body.put("pollIntervalMs",5000);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(body);
