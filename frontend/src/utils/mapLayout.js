@@ -1,6 +1,7 @@
 // Cálculos puros para el monitoreo. Se prueban con Node sin navegador.
 export const NODE_WIDTH = 192;
 export const NODE_HEIGHT = 204; // Altura de reserva: incluye etiquetas de dependencia y estado.
+export const NODE_HEADER_HEIGHT = 28;
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -86,7 +87,7 @@ export function createDependencyEdges(tasks) {
   });
 }
 
-export function createDefaultPositions(tasks) {
+function createSuggestedPositions(tasks) {
   const ordered = sortedById(tasks);
   const result = {};
   if (!ordered.some(t => getDependencyIds(t).length)) {
@@ -129,12 +130,56 @@ export function createDefaultPositions(tasks) {
   return result;
 }
 
+// Reservar primero las posiciones guardadas o arrastradas. Las tareas sin posición
+// buscan un hueco, sin reorganizar las tarjetas que el administrador ya ubicó.
+export function createDefaultPositions(tasks, localPositions = {}) {
+  const suggested = createSuggestedPositions(tasks);
+  const result = {}, buckets = new Map();
+  const cellSize = 256, gap = 12;
+  const cells = (position, padding = 0) => {
+    const keys = [];
+    for (let x = Math.floor((position.x - padding) / cellSize); x <= Math.floor((position.x + NODE_WIDTH + padding) / cellSize); x++) {
+      for (let y = Math.floor((position.y - NODE_HEADER_HEIGHT - padding) / cellSize); y <= Math.floor((position.y + NODE_HEIGHT + padding) / cellSize); y++) keys.push(`${x}:${y}`);
+    }
+    return keys;
+  };
+  const reserve = (id, position) => {
+    result[id] = position;
+    for (const cell of cells(position)) {
+      if (!buckets.has(cell)) buckets.set(cell, []);
+      buckets.get(cell).push(position);
+    }
+  };
+  const ordered = sortedById(tasks);
+  for (const task of ordered) {
+    const id = String(task.id), local = localPositions[id];
+    if (Number.isFinite(local?.x) && Number.isFinite(local?.y)) reserve(id, { x: local.x, y: local.y });
+    else if (Number.isFinite(task.posicionX) && Number.isFinite(task.posicionY)) reserve(id, { x: task.posicionX, y: task.posicionY });
+  }
+  for (const task of ordered) {
+    const id = String(task.id);
+    if (result[id]) continue;
+    const candidate = { ...suggested[id] };
+    while (true) {
+      const nearby = new Set(cells(candidate, gap).flatMap(cell => buckets.get(cell) || []));
+      const collisions = [...nearby].filter(other => candidate.x < other.x + NODE_WIDTH + gap
+        && candidate.x + NODE_WIDTH + gap > other.x
+        && candidate.y - NODE_HEADER_HEIGHT < other.y + NODE_HEIGHT + gap
+        && candidate.y + NODE_HEIGHT + gap > other.y - NODE_HEADER_HEIGHT);
+      if (!collisions.length) break;
+      candidate.y = Math.max(...collisions.map(other => other.y + NODE_HEIGHT + NODE_HEADER_HEIGHT + gap));
+    }
+    reserve(id, candidate);
+  }
+  return result;
+}
+
 export function isNodeVisible(task, pan, zoom, size, margin = 140) {
   if (!size.width || !size.height) return true;
   const left = task.x * zoom + pan.x;
-  const top = task.y * zoom + pan.y;
+  const top = (task.y - NODE_HEADER_HEIGHT) * zoom + pan.y;
   const width = NODE_WIDTH * zoom;
-  const height = NODE_HEIGHT * zoom;
+  const height = (NODE_HEIGHT + NODE_HEADER_HEIGHT) * zoom;
   return left + width >= -margin && top + height >= -margin
     && left <= size.width + margin && top <= size.height + margin;
 }
@@ -152,7 +197,7 @@ export function isEdgeVisible(a, b, pan, zoom, size, margin = 140) {
 export function fitNodes(tasks, size, padding = 46) {
   if (!tasks.length || !size.width || !size.height) return { zoom: 0.85, pan: { x: 0, y: 0 } };
   const minX = Math.min(...tasks.map((task) => task.x));
-  const minY = Math.min(...tasks.map((task) => task.y));
+  const minY = Math.min(...tasks.map((task) => task.y - NODE_HEADER_HEIGHT));
   const maxX = Math.max(...tasks.map((task) => task.x + NODE_WIDTH));
   const maxY = Math.max(...tasks.map((task) => task.y + NODE_HEIGHT));
   const contentWidth = Math.max(1, maxX - minX);

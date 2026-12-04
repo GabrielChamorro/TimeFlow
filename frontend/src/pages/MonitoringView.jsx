@@ -181,7 +181,7 @@ export default function MonitoringView({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isFullscreen]);
 
-  const defaultPositions = useMemo(() => createDefaultPositions(tasks), [tasks]);
+  const defaultPositions = useMemo(() => createDefaultPositions(tasks, localPositions), [tasks, localPositions]);
 
   useEffect(() => {
     if (selectedCollaborator !== "todos" && !collaborators.some((person) => String(person.id) === selectedCollaborator)) {
@@ -737,7 +737,7 @@ export default function MonitoringView({
                 onPointerCancel={handleNodePointerUp}
                 style={{ left: `${task.x}px`, top: `${task.y}px` }}
                 title={isAdmin ? "Arrastra para mover. Haz clic para abrir la tarea." : "Haz clic para abrir la tarea."}
-                className={`tf-node absolute w-48 p-3 rounded-xl backdrop-blur-md shadow-lg border z-10 ${
+                className={`tf-node absolute w-48 p-3 rounded-b-xl backdrop-blur-md shadow-lg border z-10 ${
                   isNodeDragging ? "scale-[1.03] ring-2 ring-indigo-300/55" : "transition-all duration-150 hover:scale-[1.02]"
                 } ${isSelected ? "tf-node-selected ring-2 ring-white/70 shadow-[0_0_18px_rgba(129,140,248,0.22)] z-30" : isDependency ? "tf-node-dependency ring-2 ring-cyan-300/65 shadow-[0_0_18px_rgba(34,211,238,0.18)] z-20" : ""} ${isAdmin && !autoPreview ? "cursor-move" : "cursor-pointer"} ${
                   isFinished
@@ -773,9 +773,9 @@ export default function MonitoringView({
                     event.stopPropagation();
                     onToggleDependencies?.(task.id);
                   }}
-                  className={`mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${isSelected
+                  className={`absolute -top-7 -left-px -right-px h-7 rounded-t-xl border border-b-0 px-2 text-[10px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${isSelected
                     ? "bg-cyan-400 border-cyan-300 text-slate-950"
-                    : "bg-cyan-500/10 border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/25"}`}
+                    : "bg-slate-800 border-cyan-400/40 text-cyan-200 hover:bg-slate-700"}`}
                   title="Mostrar u ocultar las tareas previas y sus flechas"
                 >Dependencias ({getDependencyIds(task).length})</button>
                 {isDependency && <span className="inline-flex mb-1 text-[9px] px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-bold">Dependencia seleccionada</span>}
