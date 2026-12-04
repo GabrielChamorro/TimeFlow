@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getDependencyIds } from "../utils/mapLayout.js";
 import PresenceDot from "../components/PresenceDot.jsx";
 import EvidenceSharingControl from "../components/EvidenceSharingControl.jsx";
+import TeamPresenceList from "../components/TeamPresenceList.jsx";
 import { presenceValue } from "../utils/presence.js";
 import { filterTasksByCollaborator } from "../utils/collaboratorFilter.js";
 import {
@@ -487,15 +488,12 @@ export default function MonitoringView({
           : "space-y-4"
       }
     >
-      <div className={`grid shrink-0 ${isFullscreen ? "gap-3" : "gap-4"} ${isFullscreen && isAdmin ? "md:grid-cols-2" : ""}`}>
-      {currentUser?.rol === "admin" && <EvidenceSharingControl currentUser={currentUser} compact={isFullscreen}/>}
+      <div className={`grid shrink-0 ${isFullscreen ? "gap-3" : "gap-4"} ${isAdmin ? "md:grid-cols-2" : ""}`}>
+      {currentUser?.rol === "admin" && <EvidenceSharingControl currentUser={currentUser} compact/>}
       <details open className="min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs" aria-label="Presencia del equipo">
         <summary className="cursor-pointer font-semibold text-slate-700">Presencia laboral del equipo · actualización periódica (5 s)</summary>
         {!presence?.available ? <p role="status" className="mt-2 text-slate-500">Presencia sin datos actualizados. Se reintentará automáticamente.</p>
-          : <div className="mt-2 flex max-h-24 flex-wrap gap-2 overflow-auto">{presence.members.filter(member => member.rol.toLowerCase() !== "admin").map(member =>
-            <span key={member.id} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-2 py-1">
-              <PresenceDot value={member.presente} name={member.nombre}/>{member.nombre}
-            </span>)}</div>}
+          : <TeamPresenceList members={presence.members.filter(member => member.rol.toLowerCase() !== "admin")}/>}
       </details>
       </div>
       <div className="flex flex-wrap justify-between items-center bg-slate-900 text-white px-5 py-3 rounded-2xl border border-slate-800 shadow-md gap-4">
